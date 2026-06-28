@@ -8,7 +8,20 @@ const app = express();
 dotenv.config();
 connectDB();
 
-app.use(cors());
+// app.use(cors({
+//     origin:[
+//         "http://localhost:5173",
+//         "https://task-tracker-pi-mauve.vercel.app"
+//     ],
+//     credentials: true
+// }));
+app.use(cors({
+    origin: [
+        "http://localhost:5173",
+        "https://task-tracker-pi-mauve.vercel.app"
+    ],
+    credentials: true
+}));
 
 app.use(express.json());
 
